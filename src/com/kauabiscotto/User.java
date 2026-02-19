@@ -1,5 +1,7 @@
 package com.kauabiscotto;
 
+import java.util.Objects;
+
 public class User {
 
     private String firstname;
@@ -42,5 +44,18 @@ public class User {
         return "User {" +
                 "firstName" + firstname + "," +
                 "lastName" + lastname;
+    }
+
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        User user = (User) o;
+        return Objects.equals(getFirstname(), user.getFirstname()) && Objects.equals(getLastname(), user.getLastname());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getFirstname(), getLastname());
     }
 }

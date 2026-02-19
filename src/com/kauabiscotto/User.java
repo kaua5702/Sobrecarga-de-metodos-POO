@@ -37,4 +37,10 @@ public class User {
         return firstname;
 
     }
+
+    public String toSting() {
+        return "User {" +
+                "firstName" + firstname + "," +
+                "lastName" + lastname;
+    }
 }
